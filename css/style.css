@@ -25,10 +25,10 @@ a {
     background-position: center;
 }
 #h {
-    background-image: url("../image /homme.png");
+    background-image: url("image /homme.png");
 }
 .f {
-    background-image: url("../image /femme.png");
+    background-image: url("image /femme.png");
 }
 #h:hover, .f:hover {
     box-shadow: 0 0 15px black, 0 0 15px black;
