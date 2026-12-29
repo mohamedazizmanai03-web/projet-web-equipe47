@@ -21,3 +21,241 @@
     <footer>contact us <br />+216 26 111 111</footer>
   </body>
 </html>
+```[cite: 27]
+
+#### `homme.html` (ex-`homme_2.html`)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VETEMENTS - Homme</title>
+    <link rel="stylesheet" href="css/homme.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Welcome to men's service</h1>
+    </header>
+    <main>
+      <nav>
+        <ul>
+          <li><a href="shoes.html" target="a">shoes</a></li>
+          <li><a href="jackets.html" target="a">jackets</a></li>
+          <li><a href="pants.html" target="a">pants</a></li>
+          <li><a href="index.html">accueil</a></li>
+        </ul>
+      </nav>
+      <section>
+        <iframe src="shoes.html" title="Catalogue Homme" id="iframe" name="a"></iframe>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
+```[cite: 26]
+
+#### `femme.html` (ex-`femme_2.html`)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VETEMENTS - Femme</title>
+    <link rel="stylesheet" href="css/homme.css" />
+  </head>
+  <body>
+    <header class="header-femme">
+      <h1>Welcome to women's service</h1>
+    </header>
+    <main>
+      <nav>
+        <ul>
+          <li><a href="femme_shoes.html" target="a">shoes</a></li>
+          <li><a href="femme_jackets.html" target="a">jackets</a></li>
+          <li><a href="femme_pants.html" target="a">pants</a></li>
+          <li><a href="index.html">accueil</a></li>
+        </ul>
+      </nav>
+      <section>
+        <iframe src="femme_shoes.html" title="Catalogue Femme" id="iframe" name="a"></iframe>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
+```[cite: 22]
+
+#### `shoes.html` (boutons remplis + chaînes propres)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shoes Homme</title>
+    <link rel="stylesheet" href="css/homme.css" />
+  </head>
+  <body>
+    <h2>Shoes Homme :</h2>
+    <div class="produits-grid">
+      <div class="produit-card">
+        <img src="images/shoes.png" alt="Sneakers skate semelle épaisse homme" /><br />
+        <h4>Sneakers skate semelle épaisse homme <br />45,99 €</h4>
+        <button
+          type="button"
+          class="btn-ajout"
+          onclick="ouvrirCommande('Sneakers skate semelle épaisse homme', 45.99)"
+        >
+          Commander
+        </button>
+      </div>
+      <div class="produit-card">
+        <img src="images/shoes1.png" alt="Baskets volume type skate homme" /><br />
+        <h4>Baskets volume type skate homme <br />45.99 €</h4>
+        <button
+          type="button"
+          class="btn-ajout"
+          onclick="ouvrirCommande('Baskets volume type skate homme', 45.99)"
+        >
+          Commander
+        </button>
+      </div>
+      <div class="produit-card">
+        <img src="images/shoes2.png" alt="Baskets volume type skate homme" /><br />
+        <h4>Baskets volume type skate homme <br />45.99 €</h4>
+        <button
+          type="button"
+          class="btn-ajout"
+          onclick="ouvrirCommande('Baskets volume type skate homme', 45.99)"
+        >
+          Commander
+        </button>
+      </div>
+      <div class="produit-card">
+        <img src="images/shoes3.png" alt="Sneakers skate semelle épaisse" /><br />
+        <h4>Sneakers skate semelle épaisse <br />45.99 €</h4>
+        <button
+          type="button"
+          class="btn-ajout"
+          onclick="ouvrirCommande('Sneakers skate semelle épaisse', 45.99)"
+        >
+          Commander
+        </button>
+      </div>
+      <div class="produit-card">
+        <img src="images/shoes4.png" alt="Baskets skate semelle épaisse" /><br />
+        <h4>Baskets skate semelle épaisse <br />45.99 €</h4>
+        <button
+          type="button"
+          class="btn-ajout"
+          onclick="ouvrirCommande('Baskets skate semelle épaisse', 45.99)"
+        >
+          Commander
+        </button>
+      </div>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
+```[cite: 30]
+
+#### `commande.html` (ex-`commande_2.html`, avec attributs `name` / validation propre)
+```html
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passer Commande</title>
+    <link rel="stylesheet" href="css/homme.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Passer votre commande</h1>
+    </header>
+
+    <div class="panou-box" style="margin: 30px auto">
+      <h2>Détails de la commande</h2>
+      <h4 id="info-produit" style="color: rgb(21, 113, 194)"></h4>
+
+      <form id="form-client" onsubmit="return validerCommande()">
+        <hr />
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+
+        <label for="prenom">Prénom :</label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required />
+
+        <label for="tel">Téléphone :</label>
+        <input type="tel" id="tel" name="tel" placeholder="Ex: 26111111" required />
+
+        <label for="adresse">Adresse :</label>
+        <input type="text" id="adresse" name="adresse" placeholder="Votre adresse complète" required />
+
+        <label for="qte">Quantité :</label>
+        <input type="number" id="qte" name="qte" value="1" min="1" required />
+
+        <button type="submit" class="btn-ajout" style="background: green">
+          Confirmer la commande
+        </button>
+        <button type="button" class="btn-fermer" onclick="history.back()">
+          Retour
+        </button>
+      </form>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
+```[cite: 21]
+
+#### `js/script.js` (à mettre dans `js/script.js` si absent ou incomplet)
+```javascript
+function ouvrirCommande(nomProduit, prix) {
+  const target = window.top !== window.self ? window.top : window;
+  const params = new URLSearchParams({
+    produit: nomProduit,
+    prix: String(prix)
+  });
+  target.location.href = `commande.html?${params.toString()}`;
+}
+
+function afficherProduitCommande() {
+  const info = document.getElementById("info-produit");
+  if (!info) return;
+  const params = new URLSearchParams(window.location.search);
+  const produit = params.get("produit");
+  const prix = params.get("prix");
+  if (produit && prix) {
+    info.textContent = `${produit} — ${prix} €`;
+  }
+}
+
+function validerCommande() {
+  const nom = document.getElementById("nom")?.value.trim();
+  const prenom = document.getElementById("prenom")?.value.trim();
+  const tel = document.getElementById("tel")?.value.trim();
+  const adresse = document.getElementById("adresse")?.value.trim();
+  const qte = document.getElementById("qte")?.value;
+
+  if (!nom || !prenom || !tel || !adresse) {
+    alert("Veuillez remplir tous les champs.");
+    return false;
+  }
+  alert(`Commande confirmée pour ${prenom} ${nom} (x${qte}).`);
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", afficherProduitCommande);
+```[cite: 21, 23, 24, 25, 28, 29, 30]
+
+### 3. À faire sur `femme_shoes_2.html`, `femme_jackets_2.html`, `femme_pants_2.html`, `jackets.html`, `pants.html`
+* Garde `src="images/..."` (ou `image/...` uniquement si tu ne renommes pas le dossier)[cite: 19, 23, 24, 25, 28, 29].
+* Vérifie aussi `css/style.css` : `#h` et `.f` doivent pointer vers `../images/homme.png` et `../images/femme.png` (avec `css/style.css` bien dans `css/`)[cite: 2, 19, 27].
+
+### Vérification après commit
+1. Recharge la page GitHub Pages avec **Ctrl + F5**.
+2. Clique sur **HOMME** puis **FEMME** depuis `index.html`, puis sur **Commander** : aucune erreur 404 ne doit apparaître dans **F12 > Console / Network**[cite: 27].
