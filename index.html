@@ -21,23 +21,3 @@
     <footer>contact us <br />+216 26 111 111</footer>
   </body>
 </html>
-```[cite: 27]
-
-### Étapes de correction et vérification
-
-<Steps>
-  <Step subtitle="Sur GitHub (index.html)" title="Nettoyer index.html">
-    Ouvre `index.html`, clique sur l'icône crayon (Edit), supprime tout le contenu actuel et colle uniquement le bloc HTML ci-dessus, puis clique sur **Commit changes**.
-    *Vérification:* l'aperçu du fichier sur GitHub commence par `<!DOCTYPE html>` et ne montre aucun ```` ``` ```` ni `####`[cite: 27, 31].
-  </Step>
-  <Step subtitle="Sur GitHub (homme.html et femme.html)" title="Vérifier les deux autres pages">
-    Ouvre `homme.html` et `femme.html` : si tu vois des lignes ```` ```html ````, ```` ``` ```` ou `####`, retire-les et sauvegarde.
-    *Vérification:* plus aucun texte `Welcome to men's service` n'apparaît sous `index.html`[cite: 31].
-  </Step>
-  <Step subtitle="Navigateur" title="Recharger GitHub Pages">
-    Attends 1 minute puis ouvre `https://mohamedazizmanai03-web.github.io/projet-web-equipe47/` et fais **Ctrl + F5**[cite: 31].
-    *Vérification:* la page affiche uniquement l'en-tête `Nouvelle collection`, les liens `HOMME` / `FEMME` et le pied de page `+216 26 111 111`[cite: 27, 31].
-  </Step>
-</Steps>
-
-Si les images de fond `HOMME` / `FEMME` restent absentes après ce nettoyage, vérifie que `css/style.css` utilise bien `../image/homme.png` et `../image/femme.png` (puisque ton dossier sur GitHub s'appelle `image` au singulier)[cite: 2, 19, 27].
